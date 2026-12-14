@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BIM-FM Survey Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#123341);--ink:light-dark(#13242e,#e8f1f4);
+  --muted:light-dark(#4d5f69,#a9bcc4);--line:light-dark(#d9ddd0,#24414e);--card:light-dark(#ffffff,#112630);
+  --brown:light-dark(#a8551b,#e0965f);--accent:#d6127e;--track:light-dark(#eef0e6,#1a3340);--err:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sea);padding:32px 16px 28px}
+.wrap{max-width:1100px;margin:0 auto}
+.org{font-weight:600;color:var(--brown);font-size:15px;margin:0 0 8px}
+h1{font-weight:800;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0}
+main{padding:24px 16px 60px}
+h2{font-weight:800;font-size:22px;margin:32px 0 12px}
+.gate{max-width:460px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:22px}
+.gate p{margin:0 0 12px}
+label{font-weight:600;display:block;margin:0 0 6px}
+input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-transform:uppercase;letter-spacing:.04em}
+input:focus{outline:3px solid var(--accent);outline-offset:1px}
+button{font:inherit;font-weight:800;font-size:16px;min-height:46px;padding:10px 20px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button:disabled{opacity:.6;cursor:progress}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.err{color:var(--err);font-weight:600;margin:10px 0 0}
+.kpis{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:flex-end}
+.kpi b{display:block;font-size:52px;font-weight:800;line-height:1;color:var(--accent)}
+.kpi span{color:var(--muted);font-size:15px}
+.tools{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px}
+.q h3{font-size:16px;font-weight:600;margin:0 0 10px;line-height:1.35}
+.bar{margin:8px 0}
+.bar .lab{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.bar .lab b{white-space:nowrap}
+.bar .tr{height:10px;background:var(--track);border-radius:5px;margin-top:3px;overflow:hidden}
+.bar .fill{height:100%;background:var(--brown);border-radius:5px}
+.bar.top .fill{background:var(--accent)}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.scroll{overflow-x:auto;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;background:var(--card);font-weight:600;white-space:nowrap}
+td{min-width:120px}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:16px;font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="org">MTC · BIM-FM Readiness Survey</p>
+    <h1>Survey results</h1>
+  </div>
+</header>
+
+<main class="wrap">
+  <form class="gate" id="gate">
+    <p>This page is read-only. Enter the access code you were given to view the answers.</p>
+    <label for="code">Access code</label>
+    <input id="code" autocomplete="off" spellcheck="false" placeholder="MTC-XXXX-XXXX-XXXX">
+    <div class="row"><button type="submit" id="open">View results</button></div>
+    <p class="err" id="gateErr" role="alert"></p>
+  </form>
+
+  <div id="results" hidden>
+    <div class="kpis">
+      <div class="kpi"><b id="total">0</b><span>responses</span></div>
+      <div class="kpi"><b id="today" style="color:var(--brown)">0</b><span>in the last 7 days</span></div>
+      <div class="kpi"><span>Latest response</span><div id="latest" style="font-weight:600">-</div></div>
+      <div class="tools">
+        <button type="button" class="ghost" id="refresh">Refresh</button>
+        <button type="button" id="csv">Download CSV</button>
+        <button type="button" class="ghost" id="lock">Lock</button>
+      </div>
+    </div>
+    <p class="err" id="resErr" role="alert"></p>
+
+    <h2>Answers by question</h2>
+    <div class="grid" id="charts"></div>
+
+    <h2>All responses</h2>
+    <div class="scroll"><table id="tbl"></table></div>
+  </div>
+</main>
+
+<footer><div class="wrap">Read-only view. Answers cannot be changed or deleted from this page.</div></footer>
+
+<script>
+{
+const RPC = 'https://hdomrykamqpczksjnmhf.supabase.co/rest/v1/rpc/get_survey_results';
+const KEY = 'sb_publishable_DNZWzANY06A33gbNVRa2Ow_fArqpJpI';
+
+const Q = [
+  {f:'job_title', t:'1. Job title', o:['Facility Manager','Maintenance Engineer','Maintenance Supervisor','Technician','Asset Information Specialist / Staff','Other'], other:'job_title_other'},
+  {f:'experience', t:'2. Years of experience', o:['Less than 5 years','5 to 10 years','More than 10 years']},
+  {f:'org_code', t:'3. Organisation code', free:true},
+  {f:'institution_type', t:'4. Type of institution', o:['School','University / College','Hospital / Health facility','Government office','Other'], other:'institution_other'},
+  {f:'building_age', t:'5. Age of main building(s)', o:['Less than 10 years','10 to 25 years','More than 25 years','Not sure']},
+  {f:'maintenance_delivery', t:'6. How maintenance is delivered', o:['In-house team','Outsourced to contractors','Mixed (in-house and contractors)']},
+  {f:'team_size', t:'7. Maintenance team size', o:['1 to 5','6 to 15','More than 15']},
+  {f:'systems', t:'8. Systems used to manage work orders (tick all that apply)', multi:true, o:['Paper logs and hard-copy documents','Electronic spreadsheets','Maintenance management software (CMMS / CAFM)','Other'], other:'systems_other'},
+  {f:'cmms_training', t:'9. Formal training on CMMS / CAFM', o:['Yes','No','Not applicable']},
+  {f:'bim_familiarity', t:'10. Familiarity with BIM', o:['Never heard of it','Heard of it but have not used it','Have used it']},
+];
+const COLS = [['submitted_at','Submitted'],['job_title','Job title'],['job_title_other','Job title (other)'],['experience','Experience'],['org_code','Org code'],['institution_type','Institution'],['institution_other','Institution (other)'],['building_age','Building age'],['maintenance_delivery','Maintenance delivery'],['team_size','Team size'],['systems','Systems used'],['systems_other','Systems (other)'],['cmms_training','CMMS training'],['bim_familiarity','BIM familiarity']];
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = iso => new Date(iso).toLocaleString('en-GB', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'});
+const $ = id => document.getElementById(id);
+
+let code = '', rows = [];
+try { code = sessionStorage.getItem('bimfm-code') || ''; } catch (e) {}
+
+async function load() {
+  const r = await fetch(RPC, {method:'POST', headers:{apikey:KEY, 'Content-Type':'application/json'}, body:JSON.stringify({access_code: code})});
+  if (r.status === 403 || r.status === 401) throw new Error('code');
+  if (!r.ok) throw new Error('net');
+  return r.json();
+}
+
+function render() {
+  const n = rows.length;
+  $('total').textContent = n;
+  const week = Date.now() - 7 * 864e5;
+  $('today').textContent = rows.filter(r => new Date(r.submitted_at) > week).length;
+  $('latest').textContent = n ? fmt(rows[0].submitted_at) : 'No responses yet';
+
+  $('charts').innerHTML = Q.map(q => {
+    const counts = new Map();
+    if (q.free) rows.forEach(r => { const v = (r[q.f] || '(blank)').trim().toUpperCase() || '(blank)'; counts.set(v, (counts.get(v) || 0) + 1); });
+    else { q.o.forEach(o => counts.set(o, 0)); rows.forEach(r => (q.multi ? (r[q.f] || []) : [r[q.f]]).forEach(v => { if (v != null) counts.set(v, (counts.get(v) || 0) + 1); })); }
+    const entries = [...counts.entries()].sort((a, b) => q.free ? b[1] - a[1] : 0);
+    const max = Math.max(0, ...entries.map(e => e[1]));
+    const bars = entries.map(([k, v]) => {
+      const pct = n ? Math.round(v / n * 100) : 0;
+      return `<div class="bar${v && v === max ? ' top' : ''}"><div class="lab"><span>${esc(k)}</span><b>${v} · ${pct}%</b></div><div class="tr"><div class="fill" style="width:${pct}%"></div></div></div>`;
+    }).join('');
+    const others = q.other ? rows.map(r => r[q.other]).filter(Boolean) : [];
+    const otherNote = others.length ? `<p class="note">"Other" answers: ${others.map(esc).join('; ')}</p>` : '';
+    const multiNote = q.multi ? '<p class="note">Percentages are of all respondents; one person can tick several options.</p>' : '';
+    return `<div class="q"><h3>${esc(q.t)}</h3>${n ? bars : '<p class="note">No responses yet.</p>'}${otherNote}${multiNote}</div>`;
+  }).join('');
+
+  $('tbl').innerHTML = n
+    ? `<thead><tr>${COLS.map(c => `<th>${esc(c[1])}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${COLS.map(([k]) => `<td>${esc(k === 'submitted_at' ? fmt(r[k]) : Array.isArray(r[k]) ? r[k].join('; ') : r[k])}</td>`).join('')}</tr>`).join('')}</tbody>`
+    : '<tbody><tr><td class="empty">No responses yet.</td></tr></tbody>';
+}
+
+async function open(fromForm) {
+  const btn = $('open');
+  btn.disabled = true; $('gateErr').textContent = fromForm ? 'Checking…' : '';
+  try {
+    rows = await load();
+    try { sessionStorage.setItem('bimfm-code', code); } catch (e) {}
+    $('gate').hidden = true; $('results').hidden = false; $('resErr').textContent = '';
+    render();
+  } catch (e) {
+    code = '';
+    try { sessionStorage.removeItem('bimfm-code'); } catch (x) {}
+    $('gateErr').textContent = e.message === 'code' ? 'That access code is not correct.' : 'Could not connect. Please check your internet connection and try again.';
+  } finally { btn.disabled = false; }
+}
+
+$('gate').addEventListener('submit', e => {
+  e.preventDefault();
+  code = $('code').value.trim().toUpperCase();
+  if (!code) { $('gateErr').textContent = 'Please enter the access code.'; return; }
+  open(true);
+});
+
+$('refresh').addEventListener('click', async () => {
+  const b = $('refresh'); b.disabled = true; b.textContent = 'Refreshing…';
+  try { rows = await load(); render(); $('resErr').textContent = ''; }
+  catch (e) { $('resErr').textContent = 'Could not refresh. Please try again.'; }
+  finally { b.disabled = false; b.textContent = 'Refresh'; }
+});
+
+$('lock').addEventListener('click', () => {
+  code = ''; rows = [];
+  try { sessionStorage.removeItem('bimfm-code'); } catch (e) {}
+  $('results').hidden = true; $('gate').hidden = false; $('code').value = ''; $('gateErr').textContent = '';
+  $('code').focus();
+});
+
+$('csv').addEventListener('click', () => {
+  const cell = v => { const s = Array.isArray(v) ? v.join('; ') : String(v ?? ''); return /[",\n;]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const lines = [COLS.map(c => cell(c[1])).join(','), ...rows.slice().reverse().map(r => COLS.map(([k]) => cell(k === 'submitted_at' ? fmt(r[k]) : r[k])).join(','))];
+  const blob = new Blob(['﻿' + lines.join('\r\n')], {type: 'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'bim-fm-survey-results.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+
+if (code) open(false);
+}
+</script>
+</body>
+</html>
