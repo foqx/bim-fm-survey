@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIM-FM Readiness Survey</title>
+<meta name="description" content="A short survey on how maintenance teams in existing institutional buildings in Oman manage equipment records. Part of an MTC student research project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#123341);--ink:light-dark(#13242e,#e8f1f4);
+  --muted:light-dark(#4d5f69,#a9bcc4);--line:light-dark(#d9ddd0,#24414e);--card:light-dark(#ffffff,#112630);
+  --brown:light-dark(#a8551b,#e0965f);--accent:#d6127e;--accentSoft:light-dark(#fbe3ef,#3a1129);--err:light-dark(#b3261e,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--sea);padding:40px 16px 34px}
+.wrap{max-width:760px;margin:0 auto}
+.org{font-weight:600;color:var(--brown);font-size:15px;margin:0 0 10px}
+h1{font-weight:800;font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 12px}
+.sub{margin:0;font-size:18px;color:var(--ink);max-width:60ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;padding:0;list-style:none;font-size:15px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+main{padding:28px 16px 64px}
+section{margin:0 0 34px}
+h2{font-weight:800;font-size:24px;margin:0 0 14px;display:flex;gap:12px;align-items:baseline}
+h2 span{color:var(--brown);font-size:18px}
+.about p{margin:0 0 10px;max-width:65ch}
+.about ul{margin:6px 0 0;padding-left:20px}
+.about li{margin:4px 0}
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend{font-weight:600;font-size:18px;margin:0 0 4px;padding:0}
+.hint{font-size:14px;color:var(--muted);margin:0 0 10px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;cursor:pointer}
+.opt:hover{border-color:var(--brown)}
+.opt input{width:20px;height:20px;margin:0;accent-color:var(--accent);flex:none}
+.opt:has(input:checked){border-color:var(--accent);background:var(--accentSoft)}
+.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+input[type=text]{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input[type=text]:focus{outline:3px solid var(--accent);outline-offset:1px}
+.other{margin-top:8px}
+.other[hidden]{display:none}
+.consent{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px}
+.consent .opt{border:0;padding:0;background:none;font-weight:600}
+.bad .opts .opt,.bad.consent{border-color:var(--err)}
+.msg{color:var(--err);font-size:15px;font-weight:600;margin:6px 0 0;min-height:0}
+button{font:inherit;font-weight:800;font-size:18px;min-height:52px;padding:12px 28px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
+button:disabled{opacity:.6;cursor:progress}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.send{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+#status{font-weight:600}
+#status.err{color:var(--err)}
+.done{background:var(--sea);border-radius:14px;padding:32px 24px;text-align:center}
+.done h2{display:block;font-size:30px}
+.done p{margin:8px auto 0;max-width:50ch}
+footer{border-top:1px solid var(--line);padding:18px 16px 30px;font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="org">MTC · Department of Civil Engineering &amp; Quantity Surveying</p>
+    <h1>BIM-FM Readiness Survey</h1>
+    <p class="sub">How maintenance teams in existing institutional buildings in Oman manage equipment information.</p>
+    <ul class="meta">
+      <li><b>Prepared by</b> Ahmed Nasser Al Abdulsalam, MTC student</li>
+      <li><b>Supervised by</b> Mr Randie Libiran Garcia</li>
+      <li><b>Time</b> about 5 minutes</li>
+    </ul>
+  </div>
+</header>
+
+<main class="wrap">
+<form id="survey" novalidate>
+  <section class="about">
+    <h2>About this survey</h2>
+    <p>This survey is part of a student research project at MTC. It looks at how maintenance teams manage equipment records, and how ready they are to use Building Information Modelling for Facility Management (BIM-FM: using a digital model of a building to manage its maintenance).</p>
+    <ul>
+      <li>Taking part is voluntary, and you may stop at any time before you submit.</li>
+      <li>No names or email addresses are collected. Your organisation's name will not appear in the report.</li>
+      <li>Answers are stored securely and only the researcher can see them. They are used only for this study.</li>
+      <li>There are no right or wrong answers. Please answer based on your organisation's current practice.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="consent" id="f-consent">
+      <label class="opt"><input type="checkbox" name="consent" value="yes"> I have read the information above and agree to take part in this survey.</label>
+    </div>
+    <p class="msg" data-for="consent"></p>
+  </section>
+
+  <section>
+    <h2><span>1</span> About you</h2>
+    <div id="q-job_title"></div>
+    <div id="q-experience"></div>
+  </section>
+
+  <section>
+    <h2><span>2</span> Your organisation</h2>
+    <fieldset id="f-org_code">
+      <legend><label for="org_code">3. Organisation code</label></legend>
+      <p class="hint">If the researcher gave you a code, enter it here. Please do not write the organisation's name. Leave blank if you have no code.</p>
+      <input type="text" id="org_code" name="org_code" maxlength="50" autocomplete="off">
+    </fieldset>
+    <div id="q-institution_type"></div>
+    <div id="q-building_age"></div>
+    <div id="q-maintenance_delivery"></div>
+    <div id="q-team_size"></div>
+  </section>
+
+  <section>
+    <h2><span>3</span> Systems &amp; training</h2>
+    <div id="q-systems"></div>
+    <div id="q-cmms_training"></div>
+    <div id="q-bim_familiarity"></div>
+  </section>
+
+  <div class="send">
+    <button type="submit" id="submit">Submit my answers</button>
+    <span id="status" role="status" aria-live="polite"></span>
+  </div>
+</form>
+
+<div class="done" id="done" hidden tabindex="-1">
+  <h2>Thank you for completing this survey.</h2>
+  <p>Your answers have been saved. They will help improve how maintenance information is managed in institutional buildings in Oman.</p>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">Questions about this survey? Contact the researcher, Ahmed Nasser Al Abdulsalam, through the MTC Department of Civil Engineering &amp; Quantity Surveying.</div>
+</footer>
+
+<script>
+{
+const API = 'https://hdomrykamqpczksjnmhf.supabase.co/rest/v1/survey_responses';
+const KEY = 'sb_publishable_DNZWzANY06A33gbNVRa2Ow_fArqpJpI';
+
+// Each question: field name, number, text, options, multi?, other-text field
+const Q = [
+  {f:'job_title', n:1, t:'What is your current job title?', o:['Facility Manager','Maintenance Engineer','Maintenance Supervisor','Technician','Asset Information Specialist / Staff','Other'], other:'job_title_other'},
+  {f:'experience', n:2, t:'How many years of experience do you have in facility management and maintenance?', o:['Less than 5 years','5 to 10 years','More than 10 years']},
+  {f:'institution_type', n:4, t:'What type of institution do you work for?', o:['School','University / College','Hospital / Health facility','Government office','Other'], other:'institution_other'},
+  {f:'building_age', n:5, t:'What is the approximate age of the main building(s) you maintain?', o:['Less than 10 years','10 to 25 years','More than 25 years','Not sure']},
+  {f:'maintenance_delivery', n:6, t:'How is maintenance delivered in your organisation?', o:['In-house team','Outsourced to contractors','Mixed (in-house and contractors)']},
+  {f:'team_size', n:7, t:'How many people work in the maintenance team?', o:['1 to 5','6 to 15','More than 15']},
+  {f:'systems', n:8, t:'Which systems are currently used to manage work orders?', hint:'Tick all that apply.', multi:true,
+    o:['Paper logs and hard-copy documents','Electronic spreadsheets','Maintenance management software (CMMS / CAFM)','Other'],
+    labels:{'Electronic spreadsheets':'Electronic spreadsheets (e.g. Microsoft Excel)','Maintenance management software (CMMS / CAFM)':'Maintenance management software (CMMS / CAFM: computer software to plan and track maintenance work)'},
+    other:'systems_other'},
+  {f:'cmms_training', n:9, t:'Have you received formal training on maintenance management software (CMMS / CAFM)?', o:['Yes','No','Not applicable'], labels:{'Not applicable':'Not applicable: we do not use maintenance software'}},
+  {f:'bim_familiarity', n:10, t:'How familiar are you with BIM (Building Information Modelling: a digital model of a building that holds information about its parts and equipment)?', o:['Never heard of it','Heard of it but have not used it','Have used it']},
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+for (const q of Q) {
+  const type = q.multi ? 'checkbox' : 'radio';
+  const opts = q.o.map((v, i) => `<label class="opt"><input type="${type}" name="${q.f}" value="${esc(v)}" id="${q.f}-${i}"> ${esc((q.labels && q.labels[v]) || v)}</label>`).join('');
+  const other = q.other ? `<div class="other" id="wrap-${q.other}" hidden><input type="text" name="${q.other}" maxlength="200" aria-label="Please specify" placeholder="Please specify"></div>` : '';
+  document.getElementById('q-' + q.f).innerHTML =
+    `<fieldset id="f-${q.f}"><legend>${q.n}. ${esc(q.t)}</legend>${q.hint ? `<p class="hint">${esc(q.hint)}</p>` : ''}<div class="opts">${opts}</div>${other}<p class="msg" data-for="${q.f}"></p></fieldset>`;
+}
+
+const form = document.getElementById('survey');
+const statusEl = document.getElementById('status');
+const btn = document.getElementById('submit');
+
+// show "Other" text boxes when Other is chosen
+form.addEventListener('change', e => {
+  const q = Q.find(x => x.f === e.target.name);
+  if (q) {
+    document.getElementById('f-' + q.f).classList.remove('bad');
+    msg(q.f, '');
+    if (q.other) {
+      const on = [...form.querySelectorAll(`[name="${q.f}"]`)].some(i => i.checked && i.value === 'Other');
+      const w = document.getElementById('wrap-' + q.other);
+      w.hidden = !on;
+      if (on) w.querySelector('input').focus();
+    }
+  }
+  if (e.target.name === 'consent') { document.getElementById('f-consent').classList.remove('bad'); msg('consent', ''); }
+});
+
+function msg(f, text) { const m = form.querySelector(`.msg[data-for="${f}"]`); if (m) m.textContent = text; }
+const val = f => { const c = form.querySelector(`[name="${f}"]:checked`); return c ? c.value : null; };
+const text = f => { const i = form.querySelector(`[name="${f}"]`); const v = i ? i.value.trim() : ''; return v || null; };
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  statusEl.textContent = ''; statusEl.className = '';
+  let first = null;
+  const fail = (f, m) => { document.getElementById('f-' + f).classList.add('bad'); msg(f, m); if (!first) first = document.getElementById('f-' + f); };
+
+  if (!form.consent.checked) fail('consent', 'Please tick the consent box to take part.');
+  const data = { consent: true, org_code: text('org_code') };
+  for (const q of Q) {
+    if (q.multi) {
+      const v = [...form.querySelectorAll(`[name="${q.f}"]:checked`)].map(i => i.value);
+      if (!v.length) fail(q.f, 'Please tick at least one option.');
+      data[q.f] = v;
+    } else {
+      const v = val(q.f);
+      if (!v) fail(q.f, 'Please choose one option.');
+      data[q.f] = v;
+    }
+    if (q.other) {
+      const chose = q.multi ? data[q.f].includes('Other') : data[q.f] === 'Other';
+      data[q.other] = chose ? text(q.other) : null;
+    }
+  }
+  if (first) {
+    first.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    statusEl.textContent = 'Some questions still need an answer.'; statusEl.className = 'err';
+    return;
+  }
+
+  btn.disabled = true; statusEl.textContent = 'Sending…';
+  try {
+    const r = await fetch(API, {
+      method: 'POST',
+      headers: { apikey: KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      body: JSON.stringify(data)
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    form.hidden = true;
+    const d = document.getElementById('done');
+    d.hidden = false; d.focus(); window.scrollTo(0, 0);
+  } catch (err) {
+    btn.disabled = false;
+    statusEl.textContent = 'Your answers could not be sent. Please check your internet connection and try again.';
+    statusEl.className = 'err';
+  }
+});
+}
+</script>
+</body>
+</html>
