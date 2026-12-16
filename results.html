@@ -59,7 +59,7 @@ footer{border-top:1px solid var(--line);padding:16px;font-size:14px;color:var(--
 <body>
 <header>
   <div class="wrap">
-    <p class="org">MTC · BIM-FM Readiness Survey</p>
+    <p class="org">MTC · BIM-FM Pre-Interview Form</p>
     <h1>Survey results</h1>
   </div>
 </header>
@@ -102,6 +102,7 @@ const RPC = 'https://hdomrykamqpczksjnmhf.supabase.co/rest/v1/rpc/get_survey_res
 const KEY = 'sb_publishable_DNZWzANY06A33gbNVRa2Ow_fArqpJpI';
 
 const Q = [
+  {f:'participant_code', t:'Participant code', free:true},
   {f:'job_title', t:'1. Job title', o:['Facility Manager','Maintenance Engineer','Maintenance Supervisor','Technician','Asset Information Specialist / Staff','Other'], other:'job_title_other'},
   {f:'experience', t:'2. Years of experience', o:['Less than 5 years','5 to 10 years','More than 10 years']},
   {f:'org_code', t:'3. Organisation code', free:true},
@@ -111,9 +112,14 @@ const Q = [
   {f:'team_size', t:'7. Maintenance team size', o:['1 to 5','6 to 15','More than 15']},
   {f:'systems', t:'8. Systems used to manage work orders (tick all that apply)', multi:true, o:['Paper logs and hard-copy documents','Electronic spreadsheets','Maintenance management software (CMMS / CAFM)','Other'], other:'systems_other'},
   {f:'cmms_training', t:'9. Formal training on CMMS / CAFM', o:['Yes','No','Not applicable']},
-  {f:'bim_familiarity', t:'10. Familiarity with BIM', o:['Never heard of it','Heard of it but have not used it','Have used it']},
+  {f:'bim_familiarity', t:'10. Familiarity with BIM-FM', o:['Never heard of it','Heard of it but have not used it','Have used it']},
+  {f:'record_updater', t:'11. Who updates equipment records after a repair', o:['Technician','Supervisor','Engineer','Contractor','Admin staff','No one specific']},
+  {f:'repair_recording', t:'12. How a finished repair is recorded (tick all)', multi:true, o:['Paper form','Excel','Maintenance software','Not recorded']},
+  {f:'equipment_locating', t:'13. How technicians find equipment (tick all)', multi:true, o:['Drawings','Room numbers','Labels or tags','Memory or experience','Software']},
+  {f:'contractor_records', t:'14. Contractors submit records after a repair', o:['Always','Sometimes','Never','Not applicable']},
+  {f:'info_delays', t:'15. Missing information delays a job', o:['Never','Sometimes','Often']},
 ];
-const COLS = [['submitted_at','Submitted'],['job_title','Job title'],['job_title_other','Job title (other)'],['experience','Experience'],['org_code','Org code'],['institution_type','Institution'],['institution_other','Institution (other)'],['building_age','Building age'],['maintenance_delivery','Maintenance delivery'],['team_size','Team size'],['systems','Systems used'],['systems_other','Systems (other)'],['cmms_training','CMMS training'],['bim_familiarity','BIM familiarity']];
+const COLS = [['submitted_at','Submitted'],['participant_code','Participant'],['job_title','Job title'],['job_title_other','Job title (other)'],['experience','Experience'],['org_code','Org code'],['institution_type','Institution'],['institution_other','Institution (other)'],['building_age','Building age'],['maintenance_delivery','Maintenance delivery'],['team_size','Team size'],['systems','Systems used'],['systems_other','Systems (other)'],['cmms_training','CMMS training'],['bim_familiarity','BIM-FM familiarity'],['record_updater','Who updates records'],['repair_recording','Repair recorded by'],['equipment_locating','Finding equipment'],['contractor_records','Contractor records'],['info_delays','Info delays']];
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = iso => new Date(iso).toLocaleString('en-GB', {day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit'});

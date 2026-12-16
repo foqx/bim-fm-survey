@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>BIM-FM Readiness Survey</title>
-<meta name="description" content="A short survey on how maintenance teams in existing institutional buildings in Oman manage equipment records. Part of an MTC student research project.">
+<title>BIM-FM Pre-Interview Form</title>
+<meta name="description" content="A short pre-interview form on how maintenance teams in existing institutional buildings in Oman manage equipment records. Part of an MTC student research project.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
@@ -15,6 +15,12 @@
   --brown:light-dark(#a8551b,#e0965f);--accent:#d6127e;--accentSoft:light-dark(#fbe3ef,#3a1129);--err:light-dark(#b3261e,#ff8a80)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.logos{background:#fff;border-bottom:1px solid #d9ddd0;padding:14px 16px}
+.logos .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logos .crests{display:flex;align-items:center;gap:14px}
+.logos img{display:block;height:84px;width:auto}
+.logos .vision{height:100px;max-width:45%;object-fit:contain}
+@media (max-width:520px){.logos img{height:56px}.logos .vision{height:64px}}
 header{background:var(--sea);padding:40px 16px 34px}
 .wrap{max-width:760px;margin:0 auto}
 .org{font-weight:600;color:var(--brown);font-size:15px;margin:0 0 10px}
@@ -45,6 +51,8 @@ input[type=text]:focus{outline:3px solid var(--accent);outline-offset:1px}
 .consent{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px}
 .consent .opt{border:0;padding:0;background:none;font-weight:600}
 .bad .opts .opt,.bad.consent{border-color:var(--err)}
+.bad input[type=text]{border-color:var(--err)}
+footer a{color:inherit}
 .msg{color:var(--err);font-size:15px;font-weight:600;margin:6px 0 0;min-height:0}
 button{font:inherit;font-weight:800;font-size:18px;min-height:52px;padding:12px 28px;border:0;border-radius:10px;background:var(--accent);color:#fff;cursor:pointer}
 button:disabled{opacity:.6;cursor:progress}
@@ -60,15 +68,24 @@ footer{border-top:1px solid var(--line);padding:18px 16px 30px;font-size:14px;co
 </style>
 </head>
 <body>
+<div class="logos">
+  <div class="wrap">
+    <div class="crests">
+      <img src="img/mtc-crest.png" alt="Military Technological College crest" width="211" height="240">
+      <img src="img/ceqs-crest.png" alt="Department of Civil Engineering and Quantity Surveying crest" width="211" height="240">
+    </div>
+    <img class="vision" src="img/oman-vision-2040.png" alt="Oman Vision 2040" width="419" height="240">
+  </div>
+</div>
 <header>
   <div class="wrap">
     <p class="org">MTC · Department of Civil Engineering &amp; Quantity Surveying</p>
-    <h1>BIM-FM Readiness Survey</h1>
+    <h1>BIM-FM Pre-Interview Form</h1>
     <p class="sub">How maintenance teams in existing institutional buildings in Oman manage equipment information.</p>
     <ul class="meta">
       <li><b>Prepared by</b> Ahmed Nasser Al Abdulsalam, MTC student</li>
-      <li><b>Supervised by</b> Mr Randie Libiran Garcia</li>
-      <li><b>Time</b> about 5 minutes</li>
+      <li><b>Supervised by</b> Arch. Randie Libiran Garcia</li>
+      <li><b>Time</b> about 8 minutes</li>
     </ul>
   </div>
 </header>
@@ -76,25 +93,32 @@ footer{border-top:1px solid var(--line);padding:18px 16px 30px;font-size:14px;co
 <main class="wrap">
 <form id="survey" novalidate>
   <section class="about">
-    <h2>About this survey</h2>
-    <p>This survey is part of a student research project at MTC. It looks at how maintenance teams manage equipment records, and how ready they are to use Building Information Modelling for Facility Management (BIM-FM: using a digital model of a building to manage its maintenance).</p>
+    <h2>About this form</h2>
+    <p>This form is part of a student research project at MTC. It looks at how maintenance teams manage equipment records, and how ready they are to use Building Information Modelling for Facility Management (BIM-FM: using a digital model of a building to manage its maintenance).</p>
     <ul>
+      <li>This form is completed before a short interview with the researcher.</li>
       <li>Taking part is voluntary, and you may stop at any time before you submit.</li>
-      <li>No names or email addresses are collected. Your organisation's name will not appear in the report.</li>
-      <li>Answers are stored securely and only the researcher can see them. They are used only for this study.</li>
+      <li>Your name and your organisation's name will not appear in the report.</li>
+      <li>Answers are stored securely and only the researcher and the supervisor can see them. They are used only for this study.</li>
       <li>There are no right or wrong answers. Please answer based on your organisation's current practice.</li>
     </ul>
   </section>
 
   <section>
     <div class="consent" id="f-consent">
-      <label class="opt"><input type="checkbox" name="consent" value="yes"> I have read the information above and agree to take part in this survey.</label>
+      <label class="opt"><input type="checkbox" name="consent" value="yes"> I have read the information above and agree to take part in this study.</label>
     </div>
     <p class="msg" data-for="consent"></p>
   </section>
 
   <section>
     <h2><span>1</span> About you</h2>
+    <fieldset id="f-participant_code">
+      <legend><label for="participant_code">Participant code</label></legend>
+      <p class="hint">Given by the researcher, e.g. P01.</p>
+      <input type="text" id="participant_code" name="participant_code" maxlength="20" autocomplete="off">
+      <p class="msg" data-for="participant_code"></p>
+    </fieldset>
     <div id="q-job_title"></div>
     <div id="q-experience"></div>
   </section>
@@ -119,6 +143,15 @@ footer{border-top:1px solid var(--line);padding:18px 16px 30px;font-size:14px;co
     <div id="q-bim_familiarity"></div>
   </section>
 
+  <section>
+    <h2><span>4</span> Maintenance records</h2>
+    <div id="q-record_updater"></div>
+    <div id="q-repair_recording"></div>
+    <div id="q-equipment_locating"></div>
+    <div id="q-contractor_records"></div>
+    <div id="q-info_delays"></div>
+  </section>
+
   <div class="send">
     <button type="submit" id="submit">Submit my answers</button>
     <span id="status" role="status" aria-live="polite"></span>
@@ -126,13 +159,13 @@ footer{border-top:1px solid var(--line);padding:18px 16px 30px;font-size:14px;co
 </form>
 
 <div class="done" id="done" hidden tabindex="-1">
-  <h2>Thank you for completing this survey.</h2>
+  <h2>Thank you for completing this form.</h2>
   <p>Your answers have been saved. They will help improve how maintenance information is managed in institutional buildings in Oman.</p>
 </div>
 </main>
 
 <footer>
-  <div class="wrap">Questions about this survey? Contact the researcher, Ahmed Nasser Al Abdulsalam, through the MTC Department of Civil Engineering &amp; Quantity Surveying.</div>
+  <div class="wrap">Questions about this form? Contact Ahmed Nasser Al Abdulsalam at <a href="mailto:2105021@mtc.edu.om">2105021@mtc.edu.om</a></div>
 </footer>
 
 <script>
@@ -153,7 +186,12 @@ const Q = [
     labels:{'Electronic spreadsheets':'Electronic spreadsheets (e.g. Microsoft Excel)','Maintenance management software (CMMS / CAFM)':'Maintenance management software (CMMS / CAFM: computer software to plan and track maintenance work)'},
     other:'systems_other'},
   {f:'cmms_training', n:9, t:'Have you received formal training on maintenance management software (CMMS / CAFM)?', o:['Yes','No','Not applicable'], labels:{'Not applicable':'Not applicable: we do not use maintenance software'}},
-  {f:'bim_familiarity', n:10, t:'How familiar are you with BIM (Building Information Modelling: a digital model of a building that holds information about its parts and equipment)?', o:['Never heard of it','Heard of it but have not used it','Have used it']},
+  {f:'bim_familiarity', n:10, t:'How familiar are you with BIM for Facility Management (BIM-FM: using a digital model of a building to manage its maintenance)?', o:['Never heard of it','Heard of it but have not used it','Have used it']},
+  {f:'record_updater', n:11, t:'Who updates equipment records after a repair?', o:['Technician','Supervisor','Engineer','Contractor','Admin staff','No one specific']},
+  {f:'repair_recording', n:12, t:'How is a finished repair recorded?', hint:'Tick all that apply.', multi:true, o:['Paper form','Excel','Maintenance software','Not recorded']},
+  {f:'equipment_locating', n:13, t:'How do technicians find equipment in the building?', hint:'Tick all that apply.', multi:true, o:['Drawings','Room numbers','Labels or tags','Memory or experience','Software']},
+  {f:'contractor_records', n:14, t:'Do contractors submit records after a repair?', o:['Always','Sometimes','Never','Not applicable']},
+  {f:'info_delays', n:15, t:'How often does missing information delay a job?', o:['Never','Sometimes','Often']},
 ];
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -183,6 +221,7 @@ form.addEventListener('change', e => {
       if (on) w.querySelector('input').focus();
     }
   }
+  if (e.target.name === 'participant_code') { document.getElementById('f-participant_code').classList.remove('bad'); msg('participant_code', ''); }
   if (e.target.name === 'consent') { document.getElementById('f-consent').classList.remove('bad'); msg('consent', ''); }
 });
 
@@ -197,7 +236,8 @@ form.addEventListener('submit', async e => {
   const fail = (f, m) => { document.getElementById('f-' + f).classList.add('bad'); msg(f, m); if (!first) first = document.getElementById('f-' + f); };
 
   if (!form.consent.checked) fail('consent', 'Please tick the consent box to take part.');
-  const data = { consent: true, org_code: text('org_code') };
+  const data = { consent: true, participant_code: text('participant_code'), org_code: text('org_code') };
+  if (!data.participant_code) fail('participant_code', 'Please enter the participant code the researcher gave you.');
   for (const q of Q) {
     if (q.multi) {
       const v = [...form.querySelectorAll(`[name="${q.f}"]:checked`)].map(i => i.value);
