@@ -5,92 +5,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>BIM-FM Pre-Interview Form</title>
 <meta name="description" content="A short pre-interview form on how maintenance teams in existing institutional buildings in Oman manage equipment records. Part of an MTC student research project.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
-  --bg:light-dark(#fbfaf3,#0e1328);--sea:light-dark(#efe6c6,#1a2244);--ink:light-dark(#141a33,#eceff8);
-  --muted:light-dark(#4f546a,#aab1c8);--line:light-dark(#dcd5bc,#2c3563);--card:light-dark(#ffffff,#151b38);
-  --brown:light-dark(#a5342c,#ff958c);--gold:#a69c57;--accent:light-dark(#2b3a8c,#9fb0ff);--onAccent:light-dark(#fff,#0e1328);--accentSoft:light-dark(#e6eaf7,#232d5c);--err:light-dark(#b3261e,#ff8a80)}
+  --bg:light-dark(#f2f2f7,#000);--group:light-dark(#fff,#1c1c1e);--ink:light-dark(#000,#fff);
+  --muted:light-dark(#6d6d72,#8e8e93);--sep:light-dark(#c6c6c8,#38383a);--tint:light-dark(#24399b,#8ea2ff);
+  --press:light-dark(#e5e5ea,#2c2c2e);--err:light-dark(#d70015,#ff453a);--on:#34c759}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
-.logos{background:#fff;border-bottom:4px solid var(--gold);padding:14px 16px}
-.logos .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logos .crests{display:flex;align-items:center;gap:14px}
-.logos img{display:block;height:84px;width:auto}
-.logos .vision{height:100px;max-width:45%;object-fit:contain}
-@media (max-width:520px){.logos img{height:56px}.logos .vision{height:64px}}
-header{background:var(--sea);padding:40px 16px 34px}
-.wrap{max-width:760px;margin:0 auto}
-.org{font-weight:600;color:var(--brown);font-size:15px;margin:0 0 10px}
-h1{font-weight:800;font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 12px}
-.sub{margin:0;font-size:18px;color:var(--ink);max-width:60ch}
-.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;padding:0;list-style:none;font-size:15px;color:var(--muted)}
-.meta b{color:var(--ink);font-weight:600}
-main{padding:28px 16px 64px}
-section{margin:0 0 34px}
-h2{font-weight:800;font-size:24px;margin:0 0 14px;display:flex;gap:12px;align-items:baseline}
-h2 span{color:var(--brown);font-size:18px}
-.about p{margin:0 0 10px;max-width:65ch}
-.about ul{margin:6px 0 0;padding-left:20px}
-.about li{margin:4px 0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.sheet{max-width:640px;margin:0 auto;padding:12px 16px 48px}
+.logos{display:flex;align-items:center;justify-content:center;gap:14px;background:#fff;border-radius:12px;padding:12px 14px;margin:8px 0 18px}
+.logos img{height:58px;width:auto;display:block}
+.logos .vision{height:56px;margin-left:auto}
+.inst{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.02em;margin:0 4px 2px}
+h1{font-size:34px;line-height:1.1;font-weight:700;letter-spacing:-.02em;margin:0 4px 6px}
+.sub{color:var(--muted);font-size:15px;margin:0 4px 22px}
+.list{background:var(--group);border-radius:10px;overflow:hidden;margin:0 0 26px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;position:relative}
+.row + .row::before,.opt + .opt::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.row span:last-child{color:var(--muted);text-align:right}
+section{margin:0 0 30px}
+h2{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:0 4px 12px}
+.about{background:var(--group);border-radius:10px;padding:14px 16px;font-size:15px}
+.about h2{font-size:17px;margin:0 0 6px}
+.about p{margin:0 0 8px}
+.about ul{margin:0;padding-left:18px}
+.about li{margin:3px 0}
 fieldset{border:0;margin:0 0 22px;padding:0}
-legend{font-weight:600;font-size:18px;margin:0 0 4px;padding:0}
-.hint{font-size:14px;color:var(--muted);margin:0 0 10px}
-.opts{display:grid;gap:8px}
-.opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;background:var(--card);border:1.5px solid var(--line);border-radius:10px;cursor:pointer}
-.opt:hover{border-color:var(--brown)}
-.opt input{width:20px;height:20px;margin:0;accent-color:var(--accent);flex:none}
-.opt:has(input:checked){border-color:var(--accent);background:var(--accentSoft)}
-.opt:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
-input[type=text]{width:100%;font:inherit;font-size:16px;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-input[type=text]:focus{outline:3px solid var(--accent);outline-offset:1px}
+legend{font-size:15px;font-weight:600;margin:0 4px 7px;padding:0 0 0 4px;line-height:1.3}
+.hint{font-size:13px;color:var(--muted);margin:-3px 8px 7px}
+.opts{background:var(--group);border-radius:10px;overflow:hidden}
+.opt{display:flex;align-items:center;min-height:44px;padding:10px 44px 10px 16px;position:relative;cursor:pointer;user-select:none}
+.opt:active{background:var(--press)}
+.opts .opt input{position:absolute;opacity:0;pointer-events:none}
+.opts .opt:has(input:checked)::after{content:"";position:absolute;right:18px;top:50%;width:7px;height:13px;margin-top:-9px;border:solid var(--tint);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.opts .opt:has(input:checked){color:var(--tint)}
+.opt:has(input:focus-visible){outline:2px solid var(--tint);outline-offset:-2px}
+input[type=text]{width:100%;font:inherit;padding:11px 16px;border:0;border-radius:10px;background:var(--group);color:var(--ink);min-height:44px}
+input[type=text]::placeholder{color:var(--muted)}
+input[type=text]:focus{outline:2px solid var(--tint);outline-offset:-2px}
 .other{margin-top:8px}
 .other[hidden]{display:none}
-.consent{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px}
-.consent .opt{border:0;padding:0;background:none;font-weight:600}
-.bad .opts .opt,.bad.consent{border-color:var(--err)}
-.bad input[type=text]{border-color:var(--err)}
-footer a{color:inherit}
-.msg{color:var(--err);font-size:15px;font-weight:600;margin:6px 0 0;min-height:0}
-button{font:inherit;font-weight:800;font-size:18px;min-height:52px;padding:12px 28px;border:0;border-radius:10px;background:var(--accent);color:var(--onAccent);cursor:pointer}
-button:disabled{opacity:.6;cursor:progress}
-button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.send{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-#status{font-weight:600}
+.consent{background:var(--group);border-radius:10px}
+.consent .opt{padding-right:16px;gap:12px;justify-content:space-between;font-weight:500}
+.consent .opt:active{background:none}
+.consent input{order:2;appearance:none;-webkit-appearance:none;flex:none;width:51px;height:31px;margin:0;border-radius:16px;background:light-dark(#e9e9ea,#39393d);position:relative;cursor:pointer;transition:background .2s}
+.consent input::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}
+.consent input:checked{background:var(--on)}
+.consent input:checked::after{transform:translateX(20px)}
+.bad .opts,.bad.consent,.bad input[type=text]{box-shadow:0 0 0 1.5px var(--err)}
+.msg{color:var(--err);font-size:13px;margin:6px 8px 0}
+.msg:empty{display:none}
+button{width:100%;font:inherit;font-weight:600;font-size:17px;min-height:50px;padding:12px 20px;border:0;border-radius:12px;background:var(--tint);color:light-dark(#fff,#000);cursor:pointer}
+button:active{opacity:.8}
+button:disabled{opacity:.5;cursor:progress}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.send{display:grid;gap:10px;text-align:center}
+#status{font-size:15px;color:var(--muted)}
 #status.err{color:var(--err)}
-.done{background:var(--sea);border-radius:14px;padding:32px 24px;text-align:center}
-.done h2{display:block;font-size:30px}
-.done p{margin:8px auto 0;max-width:50ch}
-footer{border-top:1px solid var(--line);padding:18px 16px 30px;font-size:14px;color:var(--muted)}
-@media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}}
+.done{background:var(--group);border-radius:12px;padding:30px 20px;text-align:center}
+.done::before{content:"";display:block;width:56px;height:56px;margin:0 auto 12px;border-radius:50%;background:var(--on) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/30px no-repeat}
+.done h2{font-size:22px;margin:0 0 6px}
+.done p{margin:0 auto;max-width:44ch;color:var(--muted);font-size:15px}
+footer{margin-top:28px;font-size:13px;color:var(--muted);text-align:center}
+footer a{color:var(--tint);text-decoration:none}
+@media (max-width:420px){.logos img{height:46px}.logos .vision{height:44px}h1{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.consent input,.consent input::after{transition:none}}
 </style>
 </head>
 <body>
+<div class="sheet">
 <div class="logos">
-  <div class="wrap">
-    <div class="crests">
-      <img src="img/mtc-crest.png" alt="Military Technological College crest" width="211" height="240">
-      <img src="img/ceqs-crest.png" alt="Department of Civil Engineering and Quantity Surveying crest" width="211" height="240">
-    </div>
-    <img class="vision" src="img/oman-vision-2040.png" alt="Oman Vision 2040" width="419" height="240">
-  </div>
+  <img src="img/mtc-crest.png" alt="Military Technological College crest" width="211" height="240">
+  <img src="img/ceqs-crest.png" alt="Department of Civil Engineering and Quantity Surveying crest" width="211" height="240">
+  <img class="vision" src="img/oman-vision-2040.png" alt="Oman Vision 2040" width="419" height="240">
 </div>
-<header>
-  <div class="wrap">
-    <p class="org">MTC · Department of Civil Engineering &amp; Quantity Surveying</p>
-    <h1>BIM-FM Pre-Interview Form</h1>
-    <p class="sub">How maintenance teams in existing institutional buildings in Oman manage equipment information.</p>
-    <ul class="meta">
-      <li><b>Prepared by</b> Ahmed Nasser Al Abdulsalam, MTC student</li>
-      <li><b>Supervised by</b> Arch. Randie Libiran Garcia</li>
-      <li><b>Time</b> about 8 minutes</li>
-    </ul>
-  </div>
-</header>
 
-<main class="wrap">
+<p class="inst">MTC · Civil Engineering &amp; Quantity Surveying</p>
+<h1>BIM-FM Pre-Interview Form</h1>
+<p class="sub">How maintenance teams in existing institutional buildings in Oman manage equipment information.</p>
+
+<div class="list">
+  <div class="row"><span>Prepared by</span><span>Ahmed Nasser Al Abdulsalam</span></div>
+  <div class="row"><span>Supervised by</span><span>Arch. Randie Libiran Garcia</span></div>
+  <div class="row"><span>Time</span><span>About 8 minutes</span></div>
+</div>
+
+<main>
 <form id="survey" novalidate>
   <section class="about">
     <h2>About this form</h2>
@@ -112,11 +112,11 @@ footer{border-top:1px solid var(--line);padding:18px 16px 30px;font-size:14px;co
   </section>
 
   <section>
-    <h2><span>1</span> About you</h2>
+    <h2>About you</h2>
     <fieldset id="f-participant_code">
       <legend><label for="participant_code">Participant code</label></legend>
       <p class="hint">Given by the researcher, e.g. P01.</p>
-      <input type="text" id="participant_code" name="participant_code" maxlength="20" autocomplete="off">
+      <input type="text" id="participant_code" name="participant_code" maxlength="20" autocomplete="off" placeholder="e.g. P01">
       <p class="msg" data-for="participant_code"></p>
     </fieldset>
     <div id="q-job_title"></div>
@@ -124,11 +124,11 @@ footer{border-top:1px solid var(--line);padding:18px 16px 30px;font-size:14px;co
   </section>
 
   <section>
-    <h2><span>2</span> Your organisation</h2>
+    <h2>Your organisation</h2>
     <fieldset id="f-org_code">
       <legend><label for="org_code">3. Organisation code</label></legend>
       <p class="hint">If the researcher gave you a code, enter it here. Please do not write the organisation's name. Leave blank if you have no code.</p>
-      <input type="text" id="org_code" name="org_code" maxlength="50" autocomplete="off">
+      <input type="text" id="org_code" name="org_code" maxlength="50" autocomplete="off" placeholder="Optional">
     </fieldset>
     <div id="q-institution_type"></div>
     <div id="q-building_age"></div>
@@ -137,14 +137,14 @@ footer{border-top:1px solid var(--line);padding:18px 16px 30px;font-size:14px;co
   </section>
 
   <section>
-    <h2><span>3</span> Systems &amp; training</h2>
+    <h2>Systems &amp; training</h2>
     <div id="q-systems"></div>
     <div id="q-cmms_training"></div>
     <div id="q-bim_familiarity"></div>
   </section>
 
   <section>
-    <h2><span>4</span> Maintenance records</h2>
+    <h2>Maintenance records</h2>
     <div id="q-record_updater"></div>
     <div id="q-repair_recording"></div>
     <div id="q-equipment_locating"></div>
@@ -153,7 +153,7 @@ footer{border-top:1px solid var(--line);padding:18px 16px 30px;font-size:14px;co
   </section>
 
   <div class="send">
-    <button type="submit" id="submit">Submit my answers</button>
+    <button type="submit" id="submit">Submit</button>
     <span id="status" role="status" aria-live="polite"></span>
   </div>
 </form>
@@ -165,8 +165,9 @@ footer{border-top:1px solid var(--line);padding:18px 16px 30px;font-size:14px;co
 </main>
 
 <footer>
-  <div class="wrap">Questions about this form? Contact Ahmed Nasser Al Abdulsalam at <a href="mailto:2105021@mtc.edu.om">2105021@mtc.edu.om</a></div>
+  <div>Questions about this form? Contact Ahmed Nasser Al Abdulsalam at <a href="mailto:2105021@mtc.edu.om">2105021@mtc.edu.om</a></div>
 </footer>
+</div>
 
 <script>
 {

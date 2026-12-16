@@ -5,39 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>BIM-FM Survey Results</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
-  --bg:light-dark(#fbfaf3,#0e1328);--sea:light-dark(#efe6c6,#1a2244);--ink:light-dark(#141a33,#eceff8);
-  --muted:light-dark(#4f546a,#aab1c8);--line:light-dark(#dcd5bc,#2c3563);--card:light-dark(#ffffff,#151b38);
-  --brown:light-dark(#a5342c,#ff958c);--gold:light-dark(#a69c57,#c9b864);--accent:light-dark(#2b3a8c,#9fb0ff);--onAccent:light-dark(#fff,#0e1328);--track:light-dark(#efeadb,#1f2748);--err:light-dark(#b3261e,#ff8a80)}
+  --bg:light-dark(#f2f2f7,#000);--sea:light-dark(#f2f2f7,#000);--ink:light-dark(#000,#fff);
+  --muted:light-dark(#6d6d72,#8e8e93);--line:light-dark(#c6c6c8,#38383a);--card:light-dark(#fff,#1c1c1e);
+  --brown:light-dark(#6d6d72,#8e8e93);--gold:light-dark(#8e9ac9,#5a6bb5);--accent:light-dark(#24399b,#8ea2ff);--onAccent:light-dark(#fff,#000);--track:light-dark(#e5e5ea,#2c2c2e);--err:light-dark(#d70015,#ff453a)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
-header{background:var(--sea);border-top:4px solid var(--gold);padding:32px 16px 28px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+header{background:var(--sea);padding:28px 16px 4px}
 .wrap{max-width:1100px;margin:0 auto}
-.org{font-weight:600;color:var(--brown);font-size:15px;margin:0 0 8px}
-h1{font-weight:800;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0}
+.org{font-weight:400;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.02em;margin:0 0 4px}
+h1{font-weight:700;font-size:34px;letter-spacing:-.02em;line-height:1.1;margin:0}
 main{padding:24px 16px 60px}
-h2{font-weight:800;font-size:22px;margin:32px 0 12px}
-.gate{max-width:460px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:22px}
+h2{font-weight:700;font-size:22px;margin:32px 0 12px}
+.gate{max-width:460px;background:var(--card);border-radius:12px;padding:20px}
 .gate p{margin:0 0 12px}
 label{font-weight:600;display:block;margin:0 0 6px}
-input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-transform:uppercase;letter-spacing:.04em}
+input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:0;border-radius:10px;background:var(--track);color:var(--ink);text-transform:uppercase;letter-spacing:.04em}
 input:focus{outline:3px solid var(--accent);outline-offset:1px}
-button{font:inherit;font-weight:800;font-size:16px;min-height:46px;padding:10px 20px;border:0;border-radius:10px;background:var(--accent);color:var(--onAccent);cursor:pointer}
-button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button{font:inherit;font-weight:600;font-size:16px;min-height:44px;padding:10px 20px;border:0;border-radius:12px;background:var(--accent);color:var(--onAccent);cursor:pointer}
+button.ghost{background:var(--card);color:var(--accent)}
 button:disabled{opacity:.6;cursor:progress}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
 .err{color:var(--err);font-weight:600;margin:10px 0 0}
 .kpis{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:flex-end}
-.kpi b{display:block;font-size:52px;font-weight:800;line-height:1;color:var(--accent)}
+.kpi b{display:block;font-size:48px;font-weight:700;line-height:1;color:var(--accent)}
 .kpi span{color:var(--muted);font-size:15px}
 .tools{margin-left:auto;display:flex;flex-wrap:wrap;gap:10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
-.q{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:16px}
+.q{background:var(--card);border-radius:12px;padding:16px}
 .q h3{font-size:16px;font-weight:600;margin:0 0 10px;line-height:1.35}
 .bar{margin:8px 0}
 .bar .lab{display:flex;justify-content:space-between;gap:10px;font-size:14px}
@@ -46,13 +43,13 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .bar .fill{height:100%;background:var(--gold);border-radius:5px}
 .bar.top .fill{background:var(--accent)}
 .note{font-size:13px;color:var(--muted);margin:8px 0 0}
-.scroll{overflow-x:auto;border:1.5px solid var(--line);border-radius:12px;background:var(--card)}
+.scroll{overflow-x:auto;border-radius:12px;background:var(--card)}
 table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th,td{padding:9px 12px;text-align:left;border-bottom:.5px solid var(--line);vertical-align:top}
 th{position:sticky;top:0;background:var(--card);font-weight:600;white-space:nowrap}
 td{min-width:120px}
 .empty{padding:28px;text-align:center;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding:16px;font-size:14px;color:var(--muted)}
+footer{padding:16px;text-align:center;font-size:14px;color:var(--muted)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -76,7 +73,7 @@ footer{border-top:1px solid var(--line);padding:16px;font-size:14px;color:var(--
   <div id="results" hidden>
     <div class="kpis">
       <div class="kpi"><b id="total">0</b><span>responses</span></div>
-      <div class="kpi"><b id="today" style="color:var(--brown)">0</b><span>in the last 7 days</span></div>
+      <div class="kpi"><b id="today" style="color:var(--ink)">0</b><span>in the last 7 days</span></div>
       <div class="kpi"><span>Latest response</span><div id="latest" style="font-weight:600">-</div></div>
       <div class="tools">
         <button type="button" class="ghost" id="refresh">Refresh</button>
