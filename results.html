@@ -51,11 +51,28 @@ td{min-width:120px}
 .empty{padding:28px;text-align:center;color:var(--muted)}
 footer{padding:16px;text-align:center;font-size:14px;color:var(--muted)}
 [hidden]{display:none!important}
+html[data-theme=light]{color-scheme:light}
+html[data-theme=dark]{color-scheme:dark}
+.mode{display:flex;justify-content:flex-end;margin:4px 0 8px}
+.mode .seg{display:inline-flex;background:light-dark(#e3e3e8,#2c2c2e);border-radius:9px;padding:2px}
+.mode button{width:auto;min-height:32px;padding:4px 18px;font:inherit;font-size:13px;font-weight:600;border:0;border-radius:7px;background:transparent;color:var(--ink);box-shadow:none}
+.mode button[aria-pressed=true]{background:light-dark(#fff,#636366);box-shadow:0 1px 3px rgba(0,0,0,.18)}
 </style>
+<script>(function(){try{var t=localStorage.getItem('bimfm-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}})();</script>
 </head>
 <body>
 <header>
   <div class="wrap">
+<div class="mode"><div class="seg" role="group" aria-label="Appearance">
+  <button type="button" data-mode="light" aria-pressed="false">Light</button><button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+</div></div>
+<script>(function(){
+  var root=document.documentElement,btns=document.querySelectorAll('.mode button'),mq=matchMedia('(prefers-color-scheme: dark)');
+  function cur(){return root.dataset.theme||(mq.matches?'dark':'light')}
+  function sync(){var c=cur();btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===c))})}
+  btns.forEach(function(b){b.addEventListener('click',function(){root.dataset.theme=b.dataset.mode;try{localStorage.setItem('bimfm-theme',b.dataset.mode)}catch(e){}sync()})});
+  mq.addEventListener('change',sync);sync();
+})();</script>
     <p class="org">MTC · BIM-FM Pre-Interview Form</p>
     <h1>Survey results</h1>
   </div>
